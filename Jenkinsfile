@@ -2,10 +2,7 @@ pipeline {
     agent {
         label 'worker1'
     }
- environment {
-        JAVA_HOME = '/usr/lib/jvm/java-21-openjdk-amd64'
-        PATH = "/usr/lib/jvm/java-21-openjdk-amd64/bin:${env.PATH}"
-    }
+ 
     stages {
         stage('Git clone') {
             steps {
