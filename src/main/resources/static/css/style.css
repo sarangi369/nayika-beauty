@@ -1,0 +1,645 @@
+
+:root {
+    --nykaa-pink: #fc2779;
+    --nykaa-pink-dark: #d91664;
+    --nykaa-pink-soft: #fff0f6;
+    --plum-top: #4b0d2c;
+    --text-dark: #1f242b;
+    --text-muted: #6b7280;
+    --bg-canvas: #ffffff;
+    --bg-section: #f7f8fa;
+    --border-hairline: #e5e7eb;
+    --green-savings: #008945;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-dark);
+    line-height: 1.4;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Compact DevOps Status Line at very top */
+.devops-micro-bar {
+    background: #14171f;
+    color: #cbd5e1;
+    font-size: 0.72rem;
+    padding: 4px 4%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.devops-micro-bar strong {
+    color: #ff7eb3;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+    margin-right: 5px;
+}
+
+/* Dark Burgundy Utility Strip (matches reference top bar) */
+.utility-strip {
+    background: linear-gradient(90deg, #3b0923 0%, #5e1138 50%, #3b0923 100%);
+    color: #ffffff;
+    font-size: 0.78rem;
+    padding: 7px 4%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+}
+
+.utility-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.utility-item:hover {
+    color: #ffc2dc;
+}
+
+/* Main White Navigation Bar */
+.site-header {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-hairline);
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.header-main-row {
+    padding: 12px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.brand-nav-group {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.brand-wordmark {
+    font-size: 1.85rem;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 1.5px;
+    color: var(--nykaa-pink);
+    line-height: 1;
+}
+
+.main-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #262a30;
+}
+
+.main-nav-links a:hover {
+    color: var(--nykaa-pink);
+}
+
+.header-right-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    justify-content: flex-end;
+    min-width: 280px;
+}
+
+.search-input-wrap {
+    display: flex;
+    align-items: center;
+    background: #f4f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    padding: 0 12px;
+    width: 100%;
+    max-width: 310px;
+}
+
+.search-input-wrap input {
+    border: none;
+    background: transparent;
+    padding: 9px 8px;
+    font-size: 0.86rem;
+    width: 100%;
+    outline: none;
+    color: var(--text-dark);
+}
+
+.signin-pill-btn {
+    background: var(--nykaa-pink);
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 9px 18px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.signin-pill-btn:hover {
+    background: var(--nykaa-pink-dark);
+}
+
+.bag-icon-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    padding: 6px 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #1f242b;
+    font-weight: 700;
+    font-size: 0.86rem;
+}
+
+.bag-count-badge {
+    background: var(--nykaa-pink);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+}
+
+/* Sub-Category Strip with SALE badge */
+.subcat-bar {
+    background: #ffffff;
+    border-top: 1px solid #f1f3f5;
+    padding: 0 4%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.subcat-bar a {
+    padding: 10px 2px;
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: #555c66;
+    border-bottom: 2.5px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.subcat-bar a:hover,
+.subcat-bar a.active-subcat {
+    color: var(--nykaa-pink);
+    font-weight: 700;
+    border-bottom-color: var(--nykaa-pink);
+}
+
+.sale-badge-pill {
+    background: var(--nykaa-pink);
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* Full-Bleed Pink Friday Hero Banner (matches reference) */
+.pink-friday-hero {
+    position: relative;
+    width: 100%;
+    min-height: 360px;
+    background:
+        linear-gradient(90deg, rgba(82, 6, 44, 0.94) 0%, rgba(168, 16, 86, 0.86) 52%, rgba(252, 39, 121, 0.58) 100%),
+        url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1600&q=85') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 36px 6%;
+    overflow: hidden;
+    color: #ffffff;
+}
+
+.hero-left-promo {
+    max-width: 580px;
+    z-index: 2;
+}
+
+.hero-brand-script {
+    font-size: 1.65rem;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 1px;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.hero-headline-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.hero-pink-friday {
+    font-size: 3.1rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 1px;
+    color: #ff69a8;
+    text-transform: uppercase;
+}
+
+.hero-upto-box {
+    border-left: 2px solid rgba(255, 255, 255, 0.65);
+    padding-left: 10px;
+    line-height: 1.05;
+}
+
+.hero-upto-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    display: block;
+    color: #ffe4f0;
+}
+
+.hero-upto-num {
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: #ffffff;
+}
+
+.hero-upto-off {
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.hero-sale-script {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 3.2rem;
+    font-weight: 700;
+    line-height: 1.05;
+    color: #ffffff;
+    margin: 2px 0 12px;
+}
+
+.hero-live-sub {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 18px;
+}
+
+.hero-shop-btn {
+    display: inline-block;
+    background: #ffffff;
+    color: var(--nykaa-pink);
+    font-weight: 800;
+    font-size: 0.88rem;
+    padding: 10px 22px;
+    border-radius: 4px;
+}
+
+.hero-right-visual {
+    position: relative;
+    width: 320px;
+    height: 300px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 3px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    flex-shrink: 0;
+}
+
+.hero-right-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 900px) {
+    .pink-friday-hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 28px 5%;
+    }
+    .hero-headline-row {
+        justify-content: center;
+    }
+    .hero-pink-friday {
+        font-size: 2.2rem;
+    }
+    .hero-sale-script {
+        font-size: 2.3rem;
+    }
+    .hero-right-visual {
+        width: 220px;
+        height: 200px;
+        margin-top: 18px;
+    }
+    .main-nav-links {
+        display: none;
+    }
+}
+
+/* Circular Category Quick-Tiles Strip (matches reference bottom strip) */
+.quick-tiles-strip {
+    background: #ffffff;
+    padding: 18px 4%;
+    border-bottom: 1px solid var(--border-hairline);
+    display: grid;
+    grid-template-columns: repeat(8, minmax(95px, 1fr));
+    gap: 14px;
+    overflow-x: auto;
+}
+
+.quick-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.quick-tile-circle {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #fff0f6;
+    border: 2px solid #ffd6e7;
+    box-shadow: 0 4px 10px rgba(252, 39, 121, 0.1);
+}
+
+.quick-tile-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.quick-tile span {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #2b3038;
+}
+
+.quick-tile:hover span {
+    color: var(--nykaa-pink);
+}
+
+/* Catalog Section */
+.catalog-section {
+    padding: 28px 4% 40px;
+    background: var(--bg-section);
+}
+
+.catalog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.catalog-header h2 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text-dark);
+}
+
+.catalog-header p {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+    gap: 18px;
+}
+
+.product-card {
+    background: #ffffff;
+    border: 1px solid var(--border-hairline);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.product-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.2s;
+}
+
+.card-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #fff0f6;
+    color: var(--nykaa-pink);
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 3px;
+    z-index: 2;
+}
+
+.card-img-box {
+    height: 215px;
+    background: #fafafa;
+    overflow: hidden;
+}
+
+.card-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card-body {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    text-align: center;
+}
+
+.card-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+}
+
+.card-price-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+}
+
+.mrp-text {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-decoration: line-through;
+}
+
+.sale-price {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--text-dark);
+}
+
+.off-tag {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--green-savings);
+}
+
+.card-gift {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--nykaa-pink);
+    margin-bottom: 10px;
+}
+
+.add-btn {
+    margin-top: auto;
+    background: var(--nykaa-pink);
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 10px;
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+}
+
+.add-btn:hover {
+    background: var(--nykaa-pink-dark);
+}
+
+/* Bag Drawer */
+.drawer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    justify-content: flex-end;
+}
+
+.drawer-panel {
+    background: #ffffff;
+    width: 100%;
+    max-width: 390px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.drawer-top {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-hairline);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.drawer-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 20px;
+}
+
+.drawer-foot {
+    padding: 16px 20px;
+    border-top: 1px solid var(--border-hairline);
+    background: #fafafa;
+}
+
+/* Floating Help Pill (bottom right like reference) */
+.help-fab {
+    position: fixed;
+    right: 18px;
+    bottom: 16px;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    border-radius: 6px;
+    padding: 9px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #1f242b;
+    cursor: pointer;
+    z-index: 850;
+}
+
+/* Footer */
+.site-footer {
+    background: #3f414d;
+    color: #ffffff;
+    padding: 28px 4%;
+    font-size: 0.82rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.footer-bottom-bar {
+    background: var(--nykaa-pink);
+    color: #ffffff;
+    text-align: center;
+    padding: 12px 4%;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
