@@ -1,5 +1,7 @@
 pipeline {
-    agent any
+    agent {
+        label 'worker1'
+    }
   environment {
         JAVA_HOME = '/usr/lib/jvm/java-21-amazon-corretto.x86_64'
         PATH = "/usr/lib/jvm/java-21-amazon-corretto.x86_64/bin:${env.PATH}"
